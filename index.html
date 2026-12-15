@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMMY - Guida all'Umido & Agenda 2030 (Obiettivo 17)</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f3e5f5 0%, #e8f5e9 50%, #e3f2fd 100%);
+      --card-bg: #ffffff;
+      --primary: #5d4037;
+      --primary-dark: #3e2723;
+      --compost-green: #388e3c;
+      --agenda-blue: #19486a;
+      --agenda-blue-dark: #0f2e46;
+      --accent: #fbc02d;
+      --text: #1e293b;
+      --muted: #64748b;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0 28px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .nav-btn {
+      background: var(--card-bg);
+      border: 2px solid #e2e8f0;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(93, 64, 55, 0.35);
+    }
+
+    .nav-btn[data-tab="agenda"].active {
+      background: var(--agenda-blue);
+      border-color: var(--agenda-blue);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(25, 72, 106, 0.38);
+    }
+
+    .nav-btn[data-tab="quiz"].active {
+      background: var(--compost-green);
+      border-color: var(--compost-green);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(56, 142, 60, 0.35);
+    }
+
+    /* Area Mascotte UMMY */
+    .ummy-stage {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+      border: 3px solid #d7ccc8;
+      position: relative;
+      z-index: 5;
+    }
+
+    @media (max-width: 680px) {
+      .ummy-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .ummy-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .ummy-svg {
+      width: 170px;
+      height: 195px;
+      animation: float 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .ummy-arm-wave {
+      transform-origin: 148px 118px;
+      animation: wave 2s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-12deg); }
+    }
+
+    .ummy-badge {
+      margin-top: 8px;
+      background: #efebe9;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+    }
+
+    /* Fumetto di UMMY */
+    .speech-bubble {
+      position: relative;
+      background: #efebe9;
+      border: 2px solid #bcaaa4;
+      border-radius: 20px;
+      padding: 20px 24px;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 40%;
+      border-width: 10px 14px 10px 0;
+      border-style: solid;
+      border-color: transparent #bcaaa4 transparent transparent;
+      pointer-events: none;
+    }
+
+    @media (max-width: 680px) {
+      .speech-bubble::before {
+        display: none;
+      }
+    }
+
+    .speech-text {
+      font-size: 1.08rem;
+      color: #0f172a;
+      min-height: 68px;
+    }
+
+    .speech-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-small:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-small.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-small.secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* Sezioni Contenuto */
+    .section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      margin-bottom: 14px;
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+    }
+
+    .card.agenda-card h2 {
+      color: var(--agenda-blue);
+    }
+
+    /* Griglia Organico e Codici */
+    .codes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .code-box {
+      background: #faf7f5;
+      border: 2px solid #e0d6d2;
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .code-box:hover {
+      border-color: var(--compost-green);
+      transform: translateY(-3px);
+      background: #f1f8e9;
+    }
+
+    .code-num {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 2px solid var(--compost-green);
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--compost-green);
+      margin-bottom: 8px;
+    }
+
+    .code-abbr {
+      font-weight: 800;
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .code-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Agenda 2030 Obiettivo 17 */
+    .sdg17-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--agenda-blue);
+      color: #fff;
+      padding: 20px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+
+    .sdg17-number {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 14px 18px;
+      border-radius: 14px;
+    }
+
+    .targets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .target-card {
+      border: none;
+      border-left: 5px solid var(--agenda-blue);
+      background: #f0f6fc;
+      padding: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .target-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(25, 72, 106, 0.18);
+    }
+
+    .target-card h3 {
+      color: var(--agenda-blue);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .target-card p {
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    /* Quiz */
+    .quiz-progress {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: var(--compost-green);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--compost-green);
+      background: #f1f8e9;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .diploma {
+      text-align: center;
+      border: 4px dashed var(--agenda-blue);
+      background: #f0f6fc;
+      padding: 28px;
+      border-radius: 20px;
+    }
+
+    .diploma h3 {
+      font-size: 1.6rem;
+      color: var(--agenda-blue-dark);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌱 Impara con UMMY</h1>
+      <p>Scopri il mondo dell'umido e del compostaggio, fai il quiz ed esplora l'Obiettivo 17 dell'Agenda 2030</p>
+    </header>
+
+    <nav>
+      <button type="button" class="nav-btn active" data-tab="umido">🥬 Cos'è l'Umido</button>
+      <button type="button" class="nav-btn" data-tab="agenda">🤝 Agenda 2030 - Punto 17</button>
+      <button type="button" class="nav-btn" data-tab="quiz">🎯 Quiz con UMMY</button>
+    </nav>
+
+    <!-- Personaggio UMMY -->
+    <section class="ummy-stage">
+      <div class="ummy-avatar" id="ummy-avatar" title="Cliccami per una curiosità sull'organico!">
+        <svg class="ummy-svg" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- Germoglio in cima -->
+          <path d="M100 34 Q100 18 100 12" fill="none" stroke="#388e3c" stroke-width="4" stroke-linecap="round" />
+          <path d="M100 22 Q80 10 74 22 Q86 30 100 22 Z" fill="#66bb6a" />
+          <path d="M100 20 Q120 8 126 20 Q114 28 100 20 Z" fill="#43a047" />
+          <!-- Corpo zolletta di humus / compost -->
+          <path d="M46 66 Q46 38 76 36 Q100 30 126 36 Q154 38 154 68 L150 176 Q150 192 134 192 L66 192 Q50 192 50 176 Z" fill="#8d6e63" stroke="#5d4037" stroke-width="4" />
+          <!-- Puntini organici -->
+          <circle cx="62" cy="155" r="3" fill="#4e342e" />
+          <circle cx="136" cy="148" r="3.5" fill="#4e342e" />
+          <circle cx="102" cy="168" r="2.8" fill="#4e342e" />
+          <!-- Occhi -->
+          <circle cx="82" cy="96" r="7" fill="#1e293b" />
+          <circle cx="84" cy="94" r="2.2" fill="#ffffff" />
+          <circle cx="116" cy="96" r="7" fill="#1e293b" />
+          <circle cx="118" cy="94" r="2.2" fill="#ffffff" />
+          <!-- Guance -->
+          <ellipse cx="70" cy="108" rx="6" ry="3.5" fill="#a5d6a7" opacity="0.85" />
+          <ellipse cx="128" cy="108" rx="6" ry="3.5" fill="#a5d6a7" opacity="0.85" />
+          <!-- Bocca dinamica -->
+          <path id="ummy-mouth" d="M87 116 Q99 130 111 116" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" />
+          <!-- Braccio sinistro -->
+          <path d="M46 118 Q24 132 32 152" fill="none" stroke="#5d4037" stroke-width="6" stroke-linecap="round" />
+          <!-- Braccio destro che saluta -->
+          <g class="ummy-arm-wave">
+            <path d="M150 118 Q176 96 172 74" fill="none" stroke="#5d4037" stroke-width="6" stroke-linecap="round" />
+            <circle cx="172" cy="72" r="6" fill="#388e3c" />
+          </g>
+          <!-- Piedini -->
+          <path d="M80 192 L80 212 L68 212" fill="none" stroke="#3e2723" stroke-width="6" stroke-linecap="round" />
+          <path d="M118 192 L118 212 L130 212" fill="none" stroke="#3e2723" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <span class="ummy-badge">UMMY</span>
+      </div>
+
+      <div class="speech-bubble">
+        <div class="speech-text" id="speech-text"></div>
+        <div class="speech-controls" id="speech-controls">
+          <button type="button" class="btn-small secondary" id="btn-prev">⬅️ Indietro</button>
+          <button type="button" class="btn-small" id="btn-next">Avanti ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 1: COS'È L'UMIDO -->
+    <section id="sec-umido" class="section active">
+      <div class="card">
+        <h2>🥬 Cos'è l'umido (rifiuti organici) e come si valorizza</h2>
+        <p>L'<strong>umido</strong> è l'insieme dei rifiuti organici e biodegradabili, come scarti di frutta e verdura, fondi di caffè, gusci d'uovo e sfalci verdi. Se differenziato bene, non finisce in discarica a produrre gas serra ma viene trasformato in <strong>compost</strong> (fertilizzante naturale per il suolo) e biogas.</p>
+        <p style="margin-top:10px; color: var(--muted);">👇 Clicca su una scheda qui sotto per far spiegare a <strong>UMMY</strong> materiali, codici e regole del compostaggio:</p>
+
+        <div class="codes-grid">
+          <button type="button" class="code-box" data-code="CUCINA">
+            <span class="code-num">EER 20 01 08</span>
+            <span class="code-abbr">Scarti di cucina</span>
+            <span class="code-desc">Bucce, av
