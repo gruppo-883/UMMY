@@ -527,4 +527,334 @@
           <button type="button" class="code-box" data-code="CUCINA">
             <span class="code-num">EER 20 01 08</span>
             <span class="code-abbr">Scarti di cucina</span>
-            <span class="code-desc">Bucce, av
+            <span class="code-desc">Bucce, avanzi, caffè</span>
+          </button>
+          <button type="button" class="code-box" data-code="VERDE">
+            <span class="code-num">EER 20 02 01</span>
+            <span class="code-abbr">Rifiuti biodegradabili</span>
+            <span class="code-desc">Foglie, fiori, potature</span>
+          </button>
+          <button type="button" class="code-box" data-code="COMPOST">
+            <span class="code-num">COMPOST</span>
+            <span class="code-abbr">Humus fertile</span>
+            <span class="code-desc">Nutrimento per il suolo</span>
+          </button>
+          <button type="button" class="code-box" data-code="BIOPLAST">
+            <span class="code-num">EN 13432</span>
+            <span class="code-abbr">Bioplastiche</span>
+            <span class="code-desc">Sacchetti compostabili</span>
+          </button>
+          <button type="button" class="code-box" data-code="NO">
+            <span class="code-num">ATTENZIONE</span>
+            <span class="code-abbr">Cosa evitare</span>
+            <span class="code-desc">Plastica comune, oli, ossa grandi</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: AGENDA 2030 PUNTO 17 -->
+    <section id="sec-agenda" class="section">
+      <div class="card agenda-card">
+        <div class="sdg17-header">
+          <div class="sdg17-number">17</div>
+          <div>
+            <h2 style="color:#fff; margin:0;">Partnership per gli obiettivi (Agenda 2030)</h2>
+            <p style="opacity:0.95; font-size:0.95rem;">Rafforzare i mezzi di attuazione e rinnovare il partenariato globale per lo sviluppo sostenibile.</p>
+          </div>
+        </div>
+
+        <p style="margin-bottom:16px;">Perché <strong>UMMY</strong> ti parla dell'<strong>Obiettivo 17</strong> dell'Agenda 2030 ONU? Perché trasformare l'umido in risorsa richiede <strong>collaborazione</strong> tra cittadini, scuole, comuni, agricoltori e impianti di compostaggio: da soli si fa poco, insieme si chiude il cerchio! Clicca su un traguardo:</p>
+
+        <div class="targets-grid">
+          <button type="button" class="target-card" data-sdg="17.6">
+            <h3>Traguardo 17.6 — Scienza e innovazione</h3>
+            <p>Rafforzare la cooperazione scientifica, tecnologica e l'innovazione per diffondere soluzioni sostenibili.</p>
+          </button>
+          <button type="button" class="target-card" data-sdg="17.14">
+            <h3>Traguardo 17.14 — Coerenza delle politiche</h3>
+            <p>Migliorare la coerenza delle politiche per lo sviluppo sostenibile a livello locale, nazionale e internazionale.</p>
+          </button>
+          <button type="button" class="target-card" data-sdg="17.17">
+            <h3>Traguardo 17.17 — Alleanze pubblico-privato e società</h3>
+            <p>Incoraggiare partenariati efficaci tra istituzioni, imprese, scuole e cittadini per progetti condivisi.</p>
+          </button>
+          <button type="button" class="target-card" data-sdg="17.18">
+            <h3>Traguardo 17.18 — Dati e monitoraggio</h3>
+            <p>Aumentare la disponibilità di dati affidabili per misurare i progressi ambientali e migliorare le scelte.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 3: QUIZ -->
+    <section id="sec-quiz" class="section">
+      <div class="card">
+        <h2>🎯 Sfida il Quiz di UMMY</h2>
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quiz-bar"></div>
+        </div>
+        <div id="quiz-area"></div>
+      </div>
+    </section>
+
+    <footer>
+      Progetto educativo su Umido & Agenda 2030 (Obiettivo 17) • Pronto per GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const dialogues = {
+      umido: [
+        "Ciao! Sono UMMY! Rappresento la materia organica che torna a nutrire la terra: bucce, avanzi di cucina, fondi di caffè e foglie possono diventare compost fertile!",
+        "Quando l'umido finisce nell'indifferenziato invece di essere raccolto separatamente, perde valore e in discarica può generare emissioni dannose.",
+        "Usa sacchetti compostabili certificati (come UNI EN 13432) o carta assorbente e segui sempre le regole del tuo comune per non contaminare il compost!"
+      ],
+      agenda: [
+        "Eccoci al Punto 17 dell'Agenda 2030: Partnership per gli Obiettivi! È l'obiettivo 'motore' che unisce tutti gli altri attraverso la collaborazione.",
+        "Per far funzionare davvero la raccolta dell'umido servono persone che differenziano a casa, scuole che educano, comuni che raccolgono e impianti che producono compost e biogas.",
+        "Il Traguardo 17.17 parla proprio di alleanze tra istituzioni, imprese e società civile: quando ognuno fa la sua parte, la sostenibilità diventa concreta!"
+      ],
+      quiz: [
+        "Benvenuto nel mio Quiz! Ho preparato 6 domande sull'umido, sul compostaggio e sull'Obiettivo 17 dell'Agenda 2030. Sei pronto?"
+      ]
+    };
+
+    const codeDetails = {
+      CUCINA: "Codice EER 20 01 08 (Rifiuti biodegradabili di cucine e mense): comprende scarti di frutta e verdura, gusci d'uovo, fondi di caffè, filtri di tè e piccoli avanzi alimentari.",
+      VERDE: "Codice EER 20 02 01 (Rifiuti biodegradabili da giardini e parchi): include foglie secche, ramaglie, fiori appassiti ed erba tagliata destinati al recupero organico.",
+      COMPOST: "Compost: è il terriccio ricco di sostanze nutritive ottenuto dalla trasformazione naturale degli scarti organici. Aiuta le piante a crescere senza bisogno di concimi chimici di sintesi.",
+      BIOPLAST: "Norma UNI EN 13432: certifica che un materiale o sacchetto è compostabile in impianti industriali in tempi definiti, decomponendosi senza lasciare residui tossici.",
+      NO: "Attenzione nell'umido: niente plastica tradizionale, metalli, vetro, grandi quantità di liquidi o oli di cottura, e controlla sempre le indicazioni locali per ossa grandi o lettiere."
+    };
+
+    const sdgDetails = {
+      "17.6": "Traguardo 17.6: la cooperazione scientifica e tecnologica aiuta a migliorare gli impianti di compostaggio, il recupero energetico e le soluzioni sostenibili per tutti.",
+      "17.14": "Traguardo 17.14: serve coerenza tra le politiche ambientali e le azioni quotidiane, così ridurre gli sprechi alimentari e differenziare diventa facile e premiante.",
+      "17.17": "Traguardo 17.17: promuove collaborazioni tra enti pubblici, aziende, associazioni e cittadini — proprio come quando una scuola e il comune collaborano su un progetto ecologico!",
+      "17.18": "Traguardo 17.18: avere dati chiari e affidabili (ad esempio su raccolta differenziata e sprechi) aiuta a capire cosa funziona e dove migliorare."
+    };
+
+    const randomFacts = [
+      "Lo sapevi? Gli scarti organici rappresentano una quota molto importante dei rifiuti domestici: differenziarli riduce moltissimo il secco indifferenziato!",
+      "Curiosità: dall'umido trattato in impianti dedicati si possono ottenere sia compost per l'agricoltura sia biometano/biogas.",
+      "L'Obiettivo 17 dell'Agenda 2030 riguarda le partnership: collaborare tra persone, scuole e territori è la chiave per raggiungere gli altri 16 Obiettivi!"
+    ];
+
+    const quizQuestions = [
+      {
+        q: "1. Cosa si ottiene dalla corretta trasformazione dei rifiuti organici (umido)?",
+        options: ["Compost fertile e biogas/energia", "Vetro trasparente", "Alluminio puro"],
+        correct: 0,
+        feedback: "Esatto! L'umido ben differenziato può diventare compost per il suolo e contribuire alla produzione di biogas."
+      },
+      {
+        q: "2. Qual è il tema dell'Obiettivo 17 dell'Agenda 2030?",
+        options: ["Partnership per gli obiettivi", "Trasporto aereo supersonico", "Estrazione mineraria in mare"],
+        correct: 0,
+        feedback: "Perfetto! L'Obiettivo 17 promuove collaborazione, partenariati e condivisione di risorse e conoscenze."
+      },
+      {
+        q: "3. Quale materiale appartiene tipicamente ai rifiuti organici di cucina?",
+        options: ["Bucce di frutta, fondi di caffè e gusci d'uovo", "Bottiglie in PET", "Pile scariche"],
+        correct: 0,
+        feedback: "Bravissimo! Bucce, fondi di caffè e gusci d'uovo sono scarti organici biodegradabili."
+      },
+      {
+        q: "4. Perché l'Obiettivo 17 è importante anche per la raccolta dell'umido?",
+        options: ["Perché servono collaborazione e alleanze tra cittadini, scuole, enti e impianti", "Perché l'umido non va mai raccolto", "Perché riguarda solo i satelliti"],
+        correct: 0,
+        feedback: "Ottimo! Senza collaborazione tra persone, servizi e impianti di trattamento il ciclo dell'umido non funziona."
+      },
+      {
+        q: "5. Cosa indica la norma UNI EN 13432 su un sacchetto per l'umido?",
+        options: ["Caratteristiche di compostabilità", "Che è una batteria al litio", "Che è vernice per legno"],
+        correct: 0,
+        feedback: "Corretto! UNI EN 13432 è il riferimento europeo per i materiali compostabili."
+      },
+      {
+        q: "6. Quale traguardo dell'Obiettivo 17 incoraggia i partenariati tra pubblico, privato e società civile?",
+        options: ["Traguardo 17.17", "Traguardo 3.1", "Traguardo 14.2"],
+        correct: 0,
+        feedback: "Grande! Il Traguardo 17.17 promuove partenariati efficaci tra istituzioni, settore privato e società civile."
+      }
+    ];
+
+    let currentTab = "umido";
+    let dialogueIndex = 0;
+    let typingTimer = null;
+    let currentQuestion = 0;
+    let score = 0;
+
+    function setMood(mood) {
+      const mouth = document.getElementById("ummy-mouth");
+      if (!mouth) return;
+      if (mood === "happy") {
+        mouth.setAttribute("d", "M85 114 Q99 134 113 114 Z");
+      } else if (mood === "surprised") {
+        mouth.setAttribute("d", "M94 118 A5 5 0 1 0 104 118 A5 5 0 1 0 94 118");
+      } else {
+        mouth.setAttribute("d", "M87 116 Q99 130 111 116");
+      }
+    }
+
+    function speak(text, mood = "normal") {
+      clearInterval(typingTimer);
+      setMood(mood);
+      const box = document.getElementById("speech-text");
+      if (!box) return;
+      box.textContent = "";
+      let i = 0;
+      typingTimer = setInterval(() => {
+        box.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(typingTimer);
+        }
+      }, 15);
+    }
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      dialogueIndex = 0;
+
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+      const targetSection = document.getElementById("sec-" + tab);
+      if (targetSection) targetSection.classList.add("active");
+
+      const controls = document.getElementById("speech-controls");
+      if (controls) {
+        controls.style.display = tab === "quiz" ? "none" : "flex";
+      }
+
+      speak(dialogues[tab][0], "happy");
+
+      if (tab === "quiz") {
+        startQuiz();
+      }
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const area = document.getElementById("quiz-area");
+      const bar = document.getElementById("quiz-bar");
+      if (!area || !bar) return;
+
+      bar.style.width = ((currentQuestion / quizQuestions.length) * 100) + "%";
+
+      if (currentQuestion >= quizQuestions.length) {
+        bar.style.width = "100%";
+        const msg = score >= 5
+          ? `Fantastico! Hai totalizzato ${score} su ${quizQuestions.length}! Sei un vero campione del compostaggio e delle partnership sostenibili!`
+          : `Hai totalizzato ${score} su ${quizQuestions.length}! Rileggi le mie schede e riprova per migliorare il punteggio!`;
+        speak(msg, "happy");
+
+        area.innerHTML = `
+          <div class="diploma">
+            <h3>🏆 Diploma di Eco-Collaboratore</h3>
+            <p>Rilasciato ufficialmente da <strong>UMMY</strong></p>
+            <p style="font-size:1.2rem; margin:14px 0;">Punteggio finale: <strong>${score} / ${quizQuestions.length}</strong></p>
+            <button type="button" class="btn-small" id="btn-restart-quiz">🔄 Gioca di nuovo</button>
+          </div>
+        `;
+
+        document.getElementById("btn-restart-quiz").addEventListener("click", startQuiz);
+        return;
+      }
+
+      const item = quizQuestions[currentQuestion];
+      area.innerHTML = `
+        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button type="button" class="option-btn" data-index="${idx}">${opt}</button>
+          `).join("")}
+        </div>
+        <div id="next-q-wrap" style="margin-top:18px; text-align:right; display:none;">
+          <button type="button" class="btn-small" id="btn-next-q">Prossima domanda ➡️</button>
+        </div>
+      `;
+
+      area.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selected = Number(btn.getAttribute("data-index"));
+          const allBtns = area.querySelectorAll(".option-btn");
+          allBtns.forEach((b) => { b.disabled = true; });
+
+          if (selected === item.correct) {
+            btn.classList.add("correct");
+            score++;
+            speak("🎉 " + item.feedback, "happy");
+          } else {
+            btn.classList.add("wrong");
+            allBtns[item.correct].classList.add("correct");
+            speak("Ops! Non proprio. " + item.feedback, "surprised");
+          }
+
+          document.getElementById("next-q-wrap").style.display = "block";
+        });
+      });
+
+      document.getElementById("btn-next-q").addEventListener("click", () => {
+        currentQuestion++;
+        renderQuestion();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-tab"), btn);
+        });
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        const list = dialogues[currentTab];
+        if (dialogueIndex < list.length - 1) {
+          dialogueIndex++;
+          speak(list[dialogueIndex]);
+        } else {
+          speak("Hai letto tutti i miei consigli di questa sezione! Esplora le schede qui sotto o passa al Quiz!", "happy");
+        }
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        const list = dialogues[currentTab];
+        if (dialogueIndex > 0) {
+          dialogueIndex--;
+          speak(list[dialogueIndex]);
+        }
+      });
+
+      document.getElementById("ummy-avatar").addEventListener("click", () => {
+        const fact = randomFacts[Math.floor(Math.random() * randomFacts.length)];
+        speak(fact, "surprised");
+      });
+
+      document.querySelectorAll(".code-box").forEach((box) => {
+        box.addEventListener("click", () => {
+          const code = box.getAttribute("data-code");
+          if (codeDetails[code]) speak(codeDetails[code], "happy");
+        });
+      });
+
+      document.querySelectorAll(".target-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const sdg = card.getAttribute("data-sdg");
+          if (sdgDetails[sdg]) speak(sdgDetails[sdg], "happy");
+        });
+      });
+
+      speak(dialogues.umido[0], "happy");
+    });
+  </script>
+</body>
+</html>
